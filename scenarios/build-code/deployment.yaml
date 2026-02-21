@@ -15,6 +15,10 @@ spec:
       containers:
       - name: build-code
         image: madhuakula/k8s-goat-build-code
+        securityContext:
+          capabilities:
+            drop:
+            - NET_RAW
         resources:
           limits:
             memory: "50Mi"
